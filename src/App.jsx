@@ -14,8 +14,8 @@ const SkipLink = styled.a`
   left: -999px;
   top: 16px;
   padding: 8px 16px;
-  background: #000;
-  color: #fff;
+  background: var(surface-raised);
+  color: var(--bg);
   border-radius: 8px;
   z-index: 1000;
 

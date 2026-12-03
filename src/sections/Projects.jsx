@@ -34,7 +34,7 @@ const ProjectsTitle = styled.h2`
   font-size: clamp(40px, 5vw, 60px);
   font-weight: 400;
   text-align: center;
-  color: var(--cream);
+  color: var(--text);
   letter-spacing: 0.05em;
   opacity: ${({ $inView }) => ($inView ? 1 : 0)};
   transform: ${({ $inView }) => ($inView ? "translateY(0)" : "translateY(24px)")};
@@ -55,7 +55,7 @@ const ProjectRow = styled.article`
   align-self: stretch;
   flex-direction: ${({ $reverse }) => ($reverse ? "row-reverse" : "row")};
   background: var(--surface);
-  border: 1px solid rgba(201, 169, 110, 0.1);
+  border: 1px solid rgba(244, 194, 215, 0.1);
   border-radius: 20px;
   padding: 48px;
   opacity: ${({ $inView }) => ($inView ? 1 : 0)};
@@ -63,7 +63,7 @@ const ProjectRow = styled.article`
   transition: opacity 0.8s ease-out, transform 0.8s ease-out, border-color 0.3s ease;
 
   &:hover {
-    border-color: rgba(201, 169, 110, 0.25);
+    border-color: rgba(244, 194, 215, 0.25);
   }
 
   @media ${media.tablet} {
@@ -82,7 +82,7 @@ const ProjectRow = styled.article`
 const ProjectThumb = styled.img.attrs({ loading: "lazy" })`
   flex-shrink: 0;
   border-radius: 12px;
-  object-fit: cover;
+  object-fit: contain;
   width: 460px;
   height: auto;
   max-height: 320px;
@@ -96,7 +96,7 @@ const ProjectThumb = styled.img.attrs({ loading: "lazy" })`
   @media ${media.tablet} {
     width: 100%;
     max-height: 280px;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   @media ${media.mobile} {
@@ -118,7 +118,7 @@ const ProjectContent = styled.div`
 const ProjectTitle = styled.h3`
   font-size: clamp(22px, 2.5vw, 30px);
   font-weight: 500;
-  color: var(--cream);
+  color: var(--text);
   line-height: 1.2;
   letter-spacing: 0.01em;
 `;
@@ -126,7 +126,7 @@ const ProjectTitle = styled.h3`
 const ProjectSummary = styled.p`
   font-size: 15px;
   line-height: 1.7;
-  color: var(--cream-dim);
+  color: var(--text-dim);
   font-weight: 300;
 
   @media ${media.mobile} {
@@ -191,6 +191,22 @@ const AnimatedProjectRow = ({ project, index }) => {
             >
               <CodeIcon aria-hidden="true" />
               <span>View code</span>
+            </Button>
+          )}
+          {/* A free demo of the project, for a project that has one, e.g.
+              a product where the full version is paid for. */}
+          {project.demo && (
+            <Button
+              as="a"
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                window.dataLayer?.push({ event: "click_project_try_it", project_name: project.title })
+              }
+            >
+              <LiveIcon aria-hidden="true" />
+              <span>Try it out</span>
             </Button>
           )}
         </ButtonsRow>

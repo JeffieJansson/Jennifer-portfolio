@@ -16,11 +16,11 @@ const IntroWrapper = styled.section`
   &::before {
     content: "";
     position: absolute;
-    top: -200px;
+    top: 0;
     right: -200px;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(201, 169, 110, 0.06) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(244, 194, 215, 0.07) 0%, transparent 70%);
     border-radius: 50%;
     pointer-events: none;
   }
@@ -28,11 +28,11 @@ const IntroWrapper = styled.section`
   &::after {
     content: "";
     position: absolute;
-    bottom: -150px;
+    bottom: 0;
     left: -150px;
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, rgba(201, 169, 110, 0.04) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(244, 194, 215, 0.07) 0%, transparent 70%);
     border-radius: 50%;
     pointer-events: none;
   }
@@ -60,7 +60,7 @@ const IntroText = styled.div`
   z-index: 2;
 
   h3 {
-    color: var(--gold);
+    color: var(--accent);
     font-family: 'Poppins', sans-serif;
     font-size: 11px;
     font-weight: 500;
@@ -77,7 +77,7 @@ const IntroText = styled.div`
     letter-spacing: -0.01em;
     padding-left: 0.08em;
     margin-left: -0.08em;
-    background: linear-gradient(135deg, var(--cream) 0%, var(--gold-light) 100%);
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -86,7 +86,7 @@ const IntroText = styled.div`
 
   h2 {
     font-family: 'Poppins', sans-serif;
-    color: var(--cream-muted);
+    color: var(--text-muted);
     font-size: 16px;
     font-weight: 300;
     line-height: 1.5;
@@ -126,8 +126,8 @@ const ImageBox = styled.div`
     aspect-ratio: 3/4;
     border-radius: 200px 200px 30px 30px;
     object-fit: cover;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(201, 169, 110, 0.2);
-    border: 1px solid rgba(158, 130, 77, 0.69);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(244, 194, 215, 0.2);
+    border: 1px solid rgba(244, 194, 215, 0.5);
     filter: brightness(0.72);
     position: relative;
     z-index: 1;
@@ -141,7 +141,7 @@ const ImageBox = styled.div`
 const Accent = styled.div`
   width: 48px;
   height: 1px;
-  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+  background: linear-gradient(90deg, var(--lilac) 0%, var(--pink) 100%);
   margin: 20px 0;
   animation: fadeInUp 0.8s ease-out 0.15s backwards;
 

@@ -7,9 +7,9 @@ const SeeMoreButtonBase = styled.button`
   gap: 8px;
   padding: 9px 22px;
   border-radius: 999px;
-  border: 1px solid rgba(201, 169, 110, 0.35);
+  border: 1px solid rgba(244, 194, 215, 0.35);
   background: transparent;
-  color: var(--cream-dim);
+  color: var(--text-dim);
   font-family: 'Poppins', sans-serif;
   font-size: 12px;
   font-weight: 500;
@@ -25,9 +25,9 @@ const SeeMoreButtonBase = styled.button`
   }
 
   &:hover {
-    background: var(--gold);
+    background: var(--accent);
     color: var(--bg);
-    border-color: var(--gold);
+    border-color: var(--accent);
 
     svg {
       transform: translateY(2px);

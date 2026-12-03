@@ -7,9 +7,9 @@ const Button = styled.a`
   width: auto;
   padding: 9px 22px;
   border-radius: 999px;
-  border: 1px solid rgba(201, 169, 110, 0.5);
+  border: 1px solid rgba(244, 194, 215, 0.5);
   background: transparent;
-  color: var(--gold);
+  color: var(--accent);
   font-family: 'Poppins', sans-serif;
   font-size: 12px;
   font-weight: 500;
@@ -25,9 +25,9 @@ const Button = styled.a`
   }
 
   &:hover {
-    background: var(--gold);
+    background: var(--accent);
     color: var(--bg);
-    border-color: var(--gold);
+    border-color: var(--accent);
   }
 `;
 

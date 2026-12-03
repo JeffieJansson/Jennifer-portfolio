@@ -12,7 +12,7 @@ const Wrap = styled.section`
   align-items: center;
   padding: 80px 80px;
   gap: 48px;
-  color: var(--cream);
+  color: var(--text);
 
   @media ${media.tablet} { padding: 64px 40px; }
   @media ${media.mobile} { padding: 48px 24px; }
@@ -55,7 +55,7 @@ const CategoryTitle = styled.h3`
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--accent);
   position: relative;
   padding-bottom: 12px;
 
@@ -66,7 +66,7 @@ const CategoryTitle = styled.h3`
     left: 0;
     width: 32px;
     height: 1px;
-    background: var(--gold);
+    background: var(--accent);
     opacity: 0.5;
   }
 `;
@@ -75,33 +75,6 @@ const TechList = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-`;
-
-const TechTag = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 6px;
-  border: 1px solid rgba(201, 169, 110, 0.2);
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--cream-dim);
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
-  font-weight: 400;
-  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
-
-  &:hover {
-    border-color: rgba(201, 169, 110, 0.5);
-    background: rgba(201, 169, 110, 0.06);
-    color: var(--cream);
-  }
-
-  img {
-    width: 20px;
-    height: 20px;
-    object-fit: contain;
-  }
 `;
 
 // ---- COMPONENT ----

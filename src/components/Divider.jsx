@@ -9,7 +9,7 @@ const DividerWrapper = styled.div`
 const DividerLine = styled.div`
   width: 120px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
 `;
 
 export const Divider = () => {

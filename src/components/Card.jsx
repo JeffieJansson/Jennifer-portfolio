@@ -14,9 +14,9 @@ export const Tag = styled.span`
   justify-content: center;
   padding: 4px 10px;
   border-radius: 4px;
-  border: 1px solid rgba(201, 169, 110, 0.28);
+  border: 1px solid rgba(244, 194, 215, 0.28);
   background: transparent;
-  color: var(--cream-muted);
+  color: var(--text-muted);
   font-family: 'Poppins', sans-serif;
   font-size: 10px;
   font-weight: 500;

@@ -2,17 +2,19 @@ import { createGlobalStyle } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
   :root {
-    --bg: #161515;
-    --surface: #181818;
-    --surface-raised: #181818;
-    --gold: #C9A96E;
-    --gold-light: #DFC08A;
-    --gold-dim: rgba(201, 169, 110, 0.12);
-    --gold-border: rgba(201, 169, 110, 0.22);
-    --cream: #F0EBE3;
-    --cream-dim: #C4BDB5;
-    --cream-muted: #8A8278;
+    /* Dark base with pastel accents */
+    --bg: #1E1A22;            /* dark aubergine */
+    --surface: #2A2430;
+    --surface-raised: #322B39;
+    --lilac: #C8B6E2;         /* pastel lilac */
+    --pink: #F4C2D7;          /* pastel pink */
+    --accent: #F4C2D7;        /* pastel pink as main accent */
+    --text: #F5EFF2;          /* cream white */
+    --text-dim: #CFC4D2;
+    --text-muted: #9D90A3;
   }
+
+  ::selection { background: var(--pink); color: var(--text); }
 
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -40,7 +42,7 @@ export const GlobalStyle = createGlobalStyle`
     min-height: 100vh;
     font-family: 'Poppins', system-ui, -apple-system, sans-serif;
     background: var(--bg);
-    color: var(--cream);
+    color: var(--text);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
@@ -55,7 +57,7 @@ export const GlobalStyle = createGlobalStyle`
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
 

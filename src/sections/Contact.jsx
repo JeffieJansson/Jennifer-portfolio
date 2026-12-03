@@ -12,8 +12,7 @@ import { useInView } from "../hooks/useInView.js";
 
 // ---- STYLES ----
 const ContactSection = styled.section`
-  background: var(--surface);
-  border-top: 1px solid rgba(201, 169, 110, 0.12);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
   display: flex;
   padding: 72px 60px 56px 60px;
   flex-direction: column;
@@ -26,12 +25,12 @@ const ContactSection = styled.section`
   &::before {
     content: "";
     position: absolute;
-    top: -100px;
+    top: 0;
     left: 50%;
     transform: translateX(-50%);
     width: 600px;
     height: 300px;
-    background: radial-gradient(ellipse, rgba(201, 169, 110, 0.05) 0%, transparent 70%);
+    background: radial-gradient(ellipse, rgba(244, 194, 215, 0.07) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -45,7 +44,7 @@ const ContactTitle = styled.h2`
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   font-weight: 400;
   letter-spacing: 0.06em;
-  background: linear-gradient(135deg, var(--cream) 0%, var(--gold-light) 100%);
+  background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -59,7 +58,7 @@ const ContactTitle = styled.h2`
 const GoldDivider = styled.div`
   width: 60px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
   margin: 8px 0 24px 0;
   z-index: 2;
   opacity: ${({ $inView }) => ($inView ? 1 : 0)};
@@ -73,8 +72,8 @@ const Avatar = styled.img.attrs({ loading: "lazy" })`
   object-fit: cover;
   display: block;
   margin: 0 auto;
-  border: 1px solid rgba(201, 169, 110, 0.3);
-  box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.06), 0 20px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(244, 194, 215, 0.3);
+  box-shadow: 0 0 0 4px rgba(244, 194, 215, 0.06), 0 20px 40px rgba(0, 0, 0, 0.45);
   z-index: 2;
   opacity: ${({ $inView }) => ($inView ? 1 : 0)};
   transform: ${({ $inView }) => ($inView ? "translateY(0)" : "translateY(16px)")};
@@ -95,7 +94,7 @@ const Info = styled.div`
   transition: opacity 0.7s ease-out 0.2s, transform 0.7s ease-out 0.2s;
 
   p {
-    color: var(--cream-dim);
+    color: var(--text-dim);
     font-size: 15px;
     margin: 4px 0;
     font-weight: 300;
@@ -105,7 +104,7 @@ const Info = styled.div`
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 22px;
     font-weight: 500;
-    background: linear-gradient(135deg, var(--cream) 0%, var(--gold-light) 100%);
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -115,12 +114,12 @@ const Info = styled.div`
   .role {
     font-size: 12px;
     letter-spacing: 0.5px;
-    color: var(--cream-muted);
+    color: var(--text-muted);
     text-transform: uppercase;
   }
 
   a {
-    color: var(--gold);
+    color: var(--accent);
     transition: opacity 0.2s ease;
     font-size: 13px;
 
@@ -139,9 +138,9 @@ const Availability = styled.span`
   gap: 8px;
   padding: 8px 16px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(201, 169, 110, 0.2);
-  color: var(--cream-dim);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(244, 194, 215, 0.2);
+  color: var(--text-dim);
   font-family: 'Poppins', sans-serif;
   font-size: 11px;
   font-weight: 500;
@@ -171,12 +170,12 @@ const SocialRow = styled.div`
   transition: opacity 0.7s ease-out 0.3s, transform 0.7s ease-out 0.3s;
 
   a {
-    color: var(--cream-muted);
+    color: var(--text-muted);
     text-decoration: none;
     transition: color 0.25s ease, transform 0.25s ease;
 
     &:hover {
-      color: var(--gold);
+      color: var(--accent);
       transform: translateY(-3px);
     }
 
@@ -193,7 +192,7 @@ const SocialRow = styled.div`
 const CopyrightLine = styled.p`
   font-family: 'Poppins', sans-serif;
   font-size: 11px;
-  color: var(--cream-muted);
+  color: var(--text-muted);
   letter-spacing: 0.5px;
   margin-top: 24px;
   opacity: ${({ $inView }) => ($inView ? 0.5 : 0)};

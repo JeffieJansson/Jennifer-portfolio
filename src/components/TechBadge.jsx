@@ -9,9 +9,9 @@ const Tag = styled.div`
   gap: 8px;
   padding: 7px 14px;
   border-radius: 6px;
-  border: 1px solid rgba(201, 169, 110, 0.2);
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--cream-dim);
+  border: 1px solid rgba(244, 194, 215, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-dim);
   font-family: 'Poppins', sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -20,14 +20,18 @@ const Tag = styled.div`
   transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
 
   &:hover {
-    border-color: rgba(201, 169, 110, 0.5);
-    background: rgba(201, 169, 110, 0.06);
-    color: var(--cream);
+    border-color: rgba(244, 194, 215, 0.5);
+    background: rgba(244, 194, 215, 0.06);
+    color: var(--text);
   }
 
+  /* Light circle behind each icon so dark logos stay visible */
   img {
-    width: 20px;
-    height: 20px;
+    width: 26px;
+    height: 26px;
+    padding: 4px;
+    border-radius: 50%;
+    background: #F5EFF2;
     object-fit: contain;
     flex-shrink: 0;
   }
@@ -37,8 +41,9 @@ const Tag = styled.div`
     padding: 6px 12px;
 
     img {
-      width: 16px;
-      height: 16px;
+      width: 22px;
+      height: 22px;
+      padding: 3px;
     }
   }
 `;
@@ -49,7 +54,7 @@ const BarWrap = styled.div`
   left: 0;
   right: 0;
   height: 1px;
-  background: rgba(201, 169, 110, 0.1);
+  background: rgba(244, 194, 215, 0.1);
   opacity: ${({ $hovered }) => ($hovered ? 1 : 0)};
   transition: opacity 0.2s;
 `;
@@ -57,7 +62,7 @@ const BarWrap = styled.div`
 const Bar = styled.div`
   height: 100%;
   width: ${({ $hovered, $pct }) => ($hovered ? `${$pct}%` : "0%")};
-  background: var(--gold);
+  background: var(--accent);
   transition: width 0.5s ease;
 `;
 

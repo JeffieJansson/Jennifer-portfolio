@@ -1,7 +1,32 @@
 [
+  {
+    "id": "ekonomitavlan",
+    "title": "EkonomiTavlan - fullstack bookkeeping game for a client",
+    "summary": "EkonomiTavlan is a live web product that teaches Swedish bookkeeping through three browser games: bookkeeping a limited company's year up to the annual accounts, VAT reporting, and a quiz. I built it for TeLa Consulting AB, from the first prototype to launch on ekonomitavlan.se in December 2026. The frontend uses React, Vite, Zustand, dnd-kit and CSS Modules, with keyboard navigation, focus traps in dialogs and WCAG in mind. The backend runs on Netlify Functions with a Supabase database: licenses, player sign-in with an alias and a four-digit code, saved games and automatic emails through Resend. Buyers pay by card or Klarna through Stripe Checkout, or by invoice and e-invoice (Peppol) through the Fortnox API. Built with AI-assisted development, with my own review, testing and documentation of all code. This is client work, so the source code is private, but I am happy to walk through it in an interview.",
+    "tags": [
+      "React",
+      "Vite",
+      "JavaScript",
+      "Zustand",
+      "dnd-kit",
+      "CSS Modules",
+      "Web Accessibility",
+      "Netlify Functions",
+      "Supabase",
+      "Stripe",
+      "Fortnox API",
+      "Resend"
+    ],
+    "live": "https://ekonomitavlan.se/",
+    "demo": "https://ekonomitavlan.se/prova",
+    "image": {
+      "src": "/ekonomitavlan.png",
+      "alt": "EkonomiTavlan's start page on a laptop and the bookkeeping game on a phone"
+    }
+  },
     {
-    "id": "Pantrymatch",
-    "title": "Pantrymatch - fullstack recipe search app",
+    "id": "PantryMatch",
+    "title": "PantryMatch - fullstack recipe search app",
     "summary": "PantryMatch is a web app that helps users find recipes based on their available ingredients. The frontend uses React and styled-components for accessibility and responsive design. Users can search, filter, and save recipes, with custom checkboxes and radios for easy navigation. The backend runs on Express and MongoDB, connecting to the Spoonacular API for recipe data. It handles authentication, saving, and deleting recipes. The project features global styles, consistent colors, error handling, and is deployed with Netlify and Node.js.",
     "tags": [
       "React",

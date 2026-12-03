@@ -9,7 +9,7 @@ const MapboxGlobalStyles = createGlobalStyle`
   .ping-marker {
     width: 14px;
     height: 14px;
-    background-color: var(--gold);
+    background-color: var(--accent);
     border-radius: 50%;
     position: relative;
   }
@@ -19,7 +19,7 @@ const MapboxGlobalStyles = createGlobalStyle`
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background-color: var(--gold);
+    background-color: var(--accent);
     animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 
@@ -31,19 +31,19 @@ const MapboxGlobalStyles = createGlobalStyle`
   .mapboxgl-ctrl-logo { display: none !important; }
 
   .mapboxgl-ctrl-group {
-    background: rgba(20, 20, 20, 0.9) !important;
-    border: 1px solid rgba(201, 169, 110, 0.2) !important;
+    background: rgba(30, 26, 34, 0.9) !important;
+    border: 1px solid rgba(244, 194, 215, 0.2) !important;
     border-radius: 8px !important;
   }
 
   .mapboxgl-ctrl-group button {
     background: transparent !important;
     border: none !important;
-    color: var(--cream) !important;
+    color: var(--text) !important;
   }
 
   .mapboxgl-ctrl-group button + button {
-    border-top: 1px solid rgba(201, 169, 110, 0.1) !important;
+    border-top: 1px solid rgba(244, 194, 215, 0.1) !important;
   }
 `;
 
@@ -60,11 +60,11 @@ const AboutWrapper = styled.section`
   &::before {
     content: "";
     position: absolute;
-    bottom: -100px;
+    bottom: 0;
     right: -150px;
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, rgba(201, 169, 110, 0.05) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(244, 194, 215, 0.07) 0%, transparent 70%);
     border-radius: 50%;
     pointer-events: none;
   }
@@ -82,7 +82,7 @@ const AboutWrapper = styled.section`
 
 const SectionTitle = styled.h2`
   font-size: clamp(40px, 5vw, 60px);
-  color: var(--cream);
+  color: var(--text);
   text-align: center;
   margin: 0 auto;
   letter-spacing: 0.05em;
@@ -111,7 +111,7 @@ const AboutContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
-  color: var(--cream-dim);
+  color: var(--text-dim);
   font-size: 17px;
   font-weight: 300;
   line-height: 1.85;
@@ -131,8 +131,8 @@ const MapCard = styled.div`
   max-width: 520px;
   background: var(--surface);
   border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(201, 169, 110, 0.18);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(244, 194, 215, 0.18);
   overflow: hidden;
   z-index: 2;
   display: flex;
@@ -150,19 +150,19 @@ const MapCard = styled.div`
     gap: 3px;
     background: rgba(255, 255, 255, 0.03);
     border-radius: 12px;
-    border: 1px solid rgba(201, 169, 110, 0.1);
+    border: 1px solid rgba(244, 194, 215, 0.1);
   }
 
   h3 {
     margin: 0;
     font-size: 16px;
-    color: var(--cream);
+    color: var(--text);
     letter-spacing: 0.02em;
   }
 
   span {
     font-size: 12px;
-    color: var(--cream-muted);
+    color: var(--text-muted);
     letter-spacing: 0.3px;
   }
 
@@ -174,7 +174,7 @@ const MapFrame = styled.div`
   position: relative;
   border-radius: 14px;
   overflow: hidden;
-  background: #1a1a1a;
+  background: var(--surface);
   height: 300px;
 
   @media ${media.tablet} { height: 260px; }
@@ -210,6 +210,31 @@ export const About = () => {
       center: TYRESO_COORDS,
       zoom: 9,
       attributionControl: false,
+    });
+
+    // Tint the dark map with the portfolio's aubergine/pastel palette
+    map.current.on("style.load", () => {
+      const m = map.current;
+      m.getStyle().layers.forEach(({ id, type }) => {
+        try {
+          if (type === "background") {
+            m.setPaintProperty(id, "background-color", "#2A2430");
+          } else if (type === "fill" && id.includes("water")) {
+            m.setPaintProperty(id, "fill-color", "#3A3044");
+          } else if (type === "fill") {
+            m.setPaintProperty(id, "fill-color", "#2F2836");
+          } else if (type === "line" && id.includes("water")) {
+            m.setPaintProperty(id, "line-color", "#3A3044");
+          } else if (type === "line") {
+            m.setPaintProperty(id, "line-color", "#4A3F55");
+          } else if (type === "symbol") {
+            m.setPaintProperty(id, "text-color", "#B8A9C2");
+            m.setPaintProperty(id, "text-halo-color", "#2A2430");
+          }
+        } catch {
+          // some layers don't support these properties – skip them
+        }
+      });
     });
 
     map.current.addControl(

@@ -7,7 +7,7 @@ const Nav = styled.nav`
   left: 0;
   right: 0;
   background: var(--bg);
-  border-bottom: 1px solid rgba(201, 169, 110, 0.1);
+  border-bottom: 1px solid rgba(244, 194, 215, 0.1);
   padding: 16px 24px;
   display: flex;
   justify-content: center;
@@ -41,7 +41,7 @@ const MenuItem = styled.li`
   list-style: none;
 
   a {
-    color: var(--cream-muted);
+    color: var(--text-muted);
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 1.5px;
@@ -57,12 +57,12 @@ const MenuItem = styled.li`
       left: 0;
       width: 0;
       height: 1px;
-      background: var(--gold);
+      background: var(--accent);
       transition: width 0.3s ease;
     }
 
     &:hover {
-      color: var(--gold);
+      color: var(--accent);
 
       &::after {
         width: 100%;
